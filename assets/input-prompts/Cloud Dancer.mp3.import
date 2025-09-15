@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cxhsb1mu7xiy1"
+path="res://.godot/imported/Cloud Dancer.mp3-11acd3c0dbb1693bd785da0fe773803f.mp3str"
+
+[deps]
+
+source_file="res://assets/input-prompts/Cloud Dancer.mp3"
+dest_files=["res://.godot/imported/Cloud Dancer.mp3-11acd3c0dbb1693bd785da0fe773803f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

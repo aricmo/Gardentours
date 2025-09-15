@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://frrmpy2a6yeq"]
+
+[ext_resource type="Texture2D" uid="uid://b3o3mc7govlr8" path="res://assets/tiles-c.png" id="1_uy4go"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qa0t7"]
+size = Vector2(379, 99)
+
+[node name="Platformer2b" type="AnimatableBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-3.5, 16.5)
+shape = SubResource("RectangleShape2D_qa0t7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1, 0)
+rotation = -3.14559
+texture = ExtResource("1_uy4go")
+region_enabled = true
+region_rect = Rect2(642, -1, 381, 128)

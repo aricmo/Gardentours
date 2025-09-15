@@ -1,0 +1,10 @@
+[gd_resource type="Theme" format=3 uid="uid://bga8vquj6i528"]
+
+[resource]
+default_font_size = 64
+Icons/base_type = &"Icons"
+Label/colors/font_color = Color(0.856968, 0.689452, 0.326239, 1)
+Label/colors/font_outline_color = Color(0.271193, 0.183084, 0.0182314, 1)
+Label/colors/font_shadow_color = Color(0.92663, 0.745627, 0.674036, 0)
+Label/constants/outline_size = 35
+Label/constants/shadow_outline_size = 30

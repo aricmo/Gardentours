@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://cyyil2ylwrpm1"]
+
+[ext_resource type="Texture2D" uid="uid://yxs4t16gdjk2" path="res://assets/tiles-b.png" id="1_pikdb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f73hb"]
+size = Vector2(262, 81)
+
+[node name="platform-next" type="AnimatableBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-3.03984e-06, 9)
+scale = Vector2(0.988417, 1.15254)
+texture = ExtResource("1_pikdb")
+region_enabled = true
+region_rect = Rect2(898, 126, 253, 121.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_f73hb")

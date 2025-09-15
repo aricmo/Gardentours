@@ -1,0 +1,321 @@
+[gd_scene load_steps=27 format=3 uid="uid://jt80gv02u4f2"]
+
+[ext_resource type="Script" uid="uid://bi5370kgl6xcs" path="res://scripts/hud.gd" id="1_8msyy"]
+[ext_resource type="Theme" uid="uid://bga8vquj6i528" path="res://title.tres" id="2_ap7yk"]
+[ext_resource type="Texture2D" uid="uid://bwt5tfdwi6444" path="res://assets/input-prompts/keyboard_arrow_left.svg" id="2_btdwd"]
+[ext_resource type="Texture2D" uid="uid://d3um1i1lgu153" path="res://assets/heart.png" id="2_yyptq"]
+[ext_resource type="Texture2D" uid="uid://c6ic03u2yvnk6" path="res://assets/controls/flatLightLeft.png" id="3_cxgb6"]
+[ext_resource type="Texture2D" uid="uid://bvblole4tllwp" path="res://assets/input-prompts/keyboard_arrow_up.svg" id="3_dm1pp"]
+[ext_resource type="Texture2D" uid="uid://ejrlpu5caxit" path="res://assets/input-prompts/keyboard_arrow_right.svg" id="4_pk5l0"]
+[ext_resource type="Texture2D" uid="uid://svp2vgo37htu" path="res://assets/controls/flatDarkLeft.png" id="4_w2trk"]
+[ext_resource type="Texture2D" uid="uid://dsght3iwomray" path="res://assets/controls/flatLightRight.png" id="4_x1c4s"]
+[ext_resource type="Texture2D" uid="uid://c0jvv7knv0gkx" path="res://assets/input-prompts/keyboard_a.svg" id="5_46xsx"]
+[ext_resource type="Texture2D" uid="uid://cw862nhkb5yck" path="res://assets/input-prompts/steamdeck_dpad_left.svg" id="5_dwb6l"]
+[ext_resource type="Texture2D" uid="uid://crocudarwwiec" path="res://assets/controls/flatLightA.png" id="5_p3p2e"]
+[ext_resource type="Texture2D" uid="uid://kthlw3efc7k1" path="res://assets/input-prompts/steamdeck_dpad_right.svg" id="6_gl61p"]
+[ext_resource type="Texture2D" uid="uid://brdwgpvrgx8dh" path="res://assets/input-prompts/keyboard_w.svg" id="6_p4rii"]
+[ext_resource type="Texture2D" uid="uid://cwxk6km6rqwl3" path="res://assets/controls/flatDarkRight.png" id="6_u38dk"]
+[ext_resource type="Texture2D" uid="uid://cunoxrlkbl8f1" path="res://assets/input-prompts/steamdeck_button_a.svg" id="7_cae44"]
+[ext_resource type="Texture2D" uid="uid://djskjyoqjltro" path="res://assets/input-prompts/keyboard_d.svg" id="7_idqt6"]
+[ext_resource type="Texture2D" uid="uid://vujn5y4v732w" path="res://assets/controls/flatDarkA.png" id="8_me7no"]
+[ext_resource type="Theme" uid="uid://c4lqymfdaat3d" path="res://start-labels.tres" id="11_pw7dr"]
+
+[sub_resource type="Theme" id="Theme_5kc73"]
+Label/colors/font_color = Color(0.709804, 0.984314, 0.372549, 1)
+Label/colors/font_outline_color = Color(0.798716, 0.40577, 0.222031, 1)
+Label/colors/font_shadow_color = Color(0.282353, 0.156863, 0.027451, 0.576471)
+Label/constants/outline_size = 14
+Label/constants/shadow_offset_x = 6
+Label/constants/shadow_outline_size = 26
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b8smf"]
+
+[sub_resource type="FontVariation" id="FontVariation_615i1"]
+
+[sub_resource type="FontVariation" id="FontVariation_pw7dr"]
+base_font = SubResource("FontVariation_615i1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_615i1"]
+
+[sub_resource type="SystemFont" id="SystemFont_615i1"]
+font_italic = true
+subpixel_positioning = 0
+
+[sub_resource type="Theme" id="Theme_615i1"]
+default_font = SubResource("SystemFont_615i1")
+Button/colors/font_color = Color(0.235294, 0.760784, 0.192157, 1)
+Button/font_sizes/font_size = 17
+Label/colors/font_color = Color(0.113725, 0.952941, 0.180392, 1)
+Label/colors/font_outline_color = Color(0.890906, 0.698092, 0.0974771, 1)
+Label/constants/outline_size = 15
+Label/font_sizes/font_size = 16
+Label/styles/normal = SubResource("StyleBoxTexture_615i1")
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_8msyy")
+
+[node name="Title" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+offset_left = 310.0
+offset_top = 296.0
+offset_right = 1727.0
+offset_bottom = 388.0
+
+[node name="Label" type="Label" parent="Title"]
+layout_mode = 2
+theme = SubResource("Theme_5kc73")
+theme_override_font_sizes/font_size = 67
+text = "Welcome to Gardentours!"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="Start" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -404.0
+offset_top = 408.0
+offset_right = 1013.0
+offset_bottom = 839.0
+grow_horizontal = 2
+scale = Vector2(0.622857, 0.666667)
+size_flags_horizontal = 4
+theme = ExtResource("2_ap7yk")
+theme_override_constants/separation = 32
+
+[node name="Label" type="Label" parent="Start"]
+layout_mode = 2
+text = "Controls"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="Start"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 24
+columns = 2
+
+[node name="PlayerOneCaption" type="Label" parent="Start/GridContainer"]
+visible = false
+layout_mode = 2
+text = "Player One:"
+
+[node name="PlayerOne" type="TabContainer" parent="Start/GridContainer"]
+layout_mode = 2
+theme = ExtResource("11_pw7dr")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b8smf")
+current_tab = 1
+tabs_visible = false
+
+[node name="PlayerOneJoypad" type="HBoxContainer" parent="Start/GridContainer/PlayerOne"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Left" type="TextureRect" parent="Start/GridContainer/PlayerOne/PlayerOneJoypad"]
+layout_mode = 2
+texture = ExtResource("5_dwb6l")
+stretch_mode = 5
+
+[node name="A" type="TextureRect" parent="Start/GridContainer/PlayerOne/PlayerOneJoypad"]
+layout_mode = 2
+texture = ExtResource("7_cae44")
+stretch_mode = 5
+
+[node name="Right" type="TextureRect" parent="Start/GridContainer/PlayerOne/PlayerOneJoypad"]
+layout_mode = 2
+texture = ExtResource("6_gl61p")
+stretch_mode = 5
+
+[node name="PlayerOneKeyboard" type="HBoxContainer" parent="Start/GridContainer/PlayerOne"]
+unique_name_in_owner = true
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Left" type="TextureRect" parent="Start/GridContainer/PlayerOne/PlayerOneKeyboard"]
+layout_mode = 2
+texture = ExtResource("2_btdwd")
+stretch_mode = 5
+
+[node name="Up" type="TextureRect" parent="Start/GridContainer/PlayerOne/PlayerOneKeyboard"]
+layout_mode = 2
+texture = ExtResource("3_dm1pp")
+stretch_mode = 5
+
+[node name="Right" type="TextureRect" parent="Start/GridContainer/PlayerOne/PlayerOneKeyboard"]
+layout_mode = 2
+texture = ExtResource("4_pk5l0")
+stretch_mode = 5
+
+[node name="PlayerTwoCaption" type="Label" parent="Start/GridContainer"]
+visible = false
+layout_mode = 2
+text = "Player Two:"
+
+[node name="PlayerTwo" type="TabContainer" parent="Start/GridContainer"]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b8smf")
+current_tab = 1
+tabs_visible = false
+
+[node name="PlayerTwoJoypad" type="HBoxContainer" parent="Start/GridContainer/PlayerTwo"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Left" type="TextureRect" parent="Start/GridContainer/PlayerTwo/PlayerTwoJoypad"]
+layout_mode = 2
+texture = ExtResource("5_dwb6l")
+stretch_mode = 5
+
+[node name="A" type="TextureRect" parent="Start/GridContainer/PlayerTwo/PlayerTwoJoypad"]
+layout_mode = 2
+texture = ExtResource("7_cae44")
+stretch_mode = 5
+
+[node name="Right" type="TextureRect" parent="Start/GridContainer/PlayerTwo/PlayerTwoJoypad"]
+layout_mode = 2
+texture = ExtResource("6_gl61p")
+stretch_mode = 5
+
+[node name="PlayerTwoKeyboard" type="HBoxContainer" parent="Start/GridContainer/PlayerTwo"]
+unique_name_in_owner = true
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Left" type="TextureRect" parent="Start/GridContainer/PlayerTwo/PlayerTwoKeyboard"]
+layout_mode = 2
+texture = ExtResource("5_46xsx")
+stretch_mode = 5
+
+[node name="Up" type="TextureRect" parent="Start/GridContainer/PlayerTwo/PlayerTwoKeyboard"]
+layout_mode = 2
+texture = ExtResource("6_p4rii")
+stretch_mode = 5
+
+[node name="Right" type="TextureRect" parent="Start/GridContainer/PlayerTwo/PlayerTwoKeyboard"]
+layout_mode = 2
+texture = ExtResource("7_idqt6")
+stretch_mode = 5
+
+[node name="Label3" type="Label" parent="Start"]
+layout_mode = 2
+theme = ExtResource("11_pw7dr")
+theme_override_fonts/font = SubResource("FontVariation_pw7dr")
+text = "Collect all 50 coins to win!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="startLabel" type="Label" parent="Start"]
+layout_mode = 2
+theme = SubResource("Theme_615i1")
+theme_override_font_sizes/font_size = 77
+text = "Press Any Key To Start!"
+horizontal_alignment = 1
+
+[node name="WinEnding" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+top_level = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -81.0
+offset_right = 210.0
+offset_bottom = 98.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 64
+text = "You Win!"
+horizontal_alignment = 1
+
+[node name="LoseEnding" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+top_level = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -81.0
+offset_right = 210.0
+offset_bottom = 98.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 64
+text = "You Lose!"
+horizontal_alignment = 1
+
+[node name="CollectedCoins" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 10.0
+offset_top = 12.0
+offset_right = 250.0
+offset_bottom = 100.0
+scale = Vector2(0.536481, 0.523256)
+theme_override_font_sizes/font_size = 64
+text = "Coins: 0"
+
+[node name="TimeLeft" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_left = 64.0
+offset_top = 40.0
+offset_right = 306.0
+offset_bottom = 128.0
+theme_override_font_sizes/font_size = 64
+text = "0"
+
+[node name="Lives" type="TextureRect" parent="."]
+unique_name_in_owner = true
+offset_left = 7.0
+offset_top = 58.0
+offset_right = 71.0
+offset_bottom = 122.0
+scale = Vector2(0.633333, 0.68)
+texture = ExtResource("2_yyptq")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="MovePlayerLeft" type="TouchScreenButton" parent="."]
+modulate = Color(1, 1, 1, 0.74902)
+texture_filter = 1
+position = Vector2(80, 845)
+scale = Vector2(2.3, 2.3)
+texture_normal = ExtResource("3_cxgb6")
+texture_pressed = ExtResource("4_w2trk")
+passby_press = true
+action = "player_1_left"
+visibility_mode = 1
+
+[node name="MovePlayerRight" type="TouchScreenButton" parent="."]
+modulate = Color(1, 1, 1, 0.74902)
+texture_filter = 1
+position = Vector2(400, 845)
+scale = Vector2(2.3, 2.3)
+texture_normal = ExtResource("4_x1c4s")
+texture_pressed = ExtResource("6_u38dk")
+passby_press = true
+action = "player_1_right"
+visibility_mode = 1
+
+[node name="Jump" type="TouchScreenButton" parent="."]
+modulate = Color(1, 1, 1, 0.74902)
+texture_filter = 1
+position = Vector2(1695, 845)
+scale = Vector2(2.3, 2.3)
+texture_normal = ExtResource("5_p3p2e")
+texture_pressed = ExtResource("8_me7no")
+passby_press = true
+action = "player_1_jump"
+visibility_mode = 1
